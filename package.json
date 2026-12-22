@@ -1,0 +1,14 @@
+{
+  "name": "zoodai",
+  "scripts": {
+    "test": "node tests/checks.cjs",
+    "assets": "cd src && node assets.cjs"
+  },
+  "private": true,
+  "devDependencies": {
+    "@fontsource/vazirmatn": "5.3.1",
+    "dompurify": "3.5.2",
+    "lucide-static": "1.94.0",
+    "marked": "15.0.12"
+  }
+}

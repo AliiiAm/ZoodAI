@@ -1,0 +1,8 @@
+const fs=require('fs'),d='app/ui/',n='../node_modules/';
+const names='panel-right-close panel-right-open square-pen refresh-cw search notebook-pen chevron-left settings-2 plus chevron-down arrow-up x sun moon log-in log-out ellipsis message-square circle-check code-xml lightbulb pen-line languages copy check square trash-2 file-text circle-help link-2 external-link terminal zap message-square-text folder-open folder-plus folder-code folder folder-tree files file-code file-image file-music file-video file-archive file search-code laptop git-branch square-terminal command sparkles pin pin-off archive archive-restore layers layout-grid activity shield-check shield-alert shield-lock play chevrons-up-down arrow-right arrow-left chevron-right chevron-up clock monitor hard-drive settings pencil package-check panels-top-left list-filter list-tree cpu book-open circle-stop panel-left-open panel-left-close chart-no-axes-column loader-circle circle-dot braces check-check circle-plus rotate-ccw tags tag'.split(' ');
+const icons=Object.fromEntries(names.map(a=>[a,fs.readFileSync(n+'lucide-static/icons/'+a+'.svg','utf8').replace(/^[^]*?<svg/,'<svg')]));
+fs.writeFileSync(d+'icons.js','const icons='+JSON.stringify(icons));
+for(const [src,dst] of [['marked/marked.min.js','marked.js'],['dompurify/dist/purify.min.js','purify.js'],['@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2','reg.woff2'],['@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2','bold.woff2']])fs.copyFileSync(n+src,d+dst);
+fs.writeFileSync('app/Third-party.txt',['lucide-static/LICENSE','marked/LICENSE.md','dompurify/LICENSE','@fontsource/vazirmatn/LICENSE'].map(x=>x+'\n'+fs.readFileSync(n+x,'utf8')).join('\n\n'));
+
+
