@@ -1,10 +1,33 @@
-# ZoodAI
+<div align="center">
+  <img src="src/app/ui/logo.svg" width="76" alt="">
+  <h1>ZoodAI</h1>
+  <p><strong>A Windows workspace for Codex conversations, project files and terminal commands.</strong></p>
+  <p>Windows 10 / 11 · x64 · Node.js 22.12+ · WebView2</p>
+  <p>
+    <a href="https://github.com/Amirhosseini-prg/ZoodAI/releases/latest/download/ZoodAI.exe"><img src="docs/desktop.svg" width="224" alt="Download Desktop for Windows"></a>
+    &nbsp;
+    <a href="https://github.com/Amirhosseini-prg/ZoodAI/releases/latest/download/ZoodAI-CLI.exe"><img src="docs/cli.svg" width="224" alt="Download CLI for Windows"></a>
+  </p>
+  <p><a href="https://github.com/Amirhosseini-prg/ZoodAI/releases/latest">Release notes</a> &nbsp; · &nbsp; <a href="https://github.com/Amirhosseini-prg/ZoodAI/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp; <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a></p>
+</div>
 
-A Windows desktop and terminal client for the Codex app-server. Work across three signed-in profiles, browse local Codex projects, attach images, and inspect files and command output in one workspace.
+![ZoodAI in dark mode with project conversations, a command result and the message composer](docs/screenshots/chat.png)
 
-[Download desktop](https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe) · [Download CLI](https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI-CLI.exe) · [SHA-256 checksums](build/SHA256SUMS.txt)
+## Inside the workspace
 
-ZoodAI is an independent client. It relies on your installed Codex runtime and the access granted to each account. The Windows builds are unsigned.
+| Project files · Light theme | Command palette · Dark theme |
+| :---: | :---: |
+| [![Browse folders and attach a file to chat](docs/screenshots/files.png)](docs/screenshots/files.png) | [![Find a command by typing a few letters](docs/screenshots/commands.png)](docs/screenshots/commands.png) |
+
+<sub>Captured from the packaged desktop interface with sample projects and messages. Select a screenshot to enlarge it.</sub>
+
+- **Pick up a project** from its expandable conversation list or find it in Recent chats.
+- **Work across three profiles** with separate sign-ins, usage information and conversation history.
+- **Add context** with image previews, text files, project skills and available plugins.
+- **Follow the work** through command output, file changes and the integrated PowerShell or CMD terminal.
+
+> [!IMPORTANT]
+> ZoodAI is an independent Codex app-server client. The unsigned executables require a local Codex installation and Node.js. Check the requirements below before launching.
 
 ## Requirements
 
@@ -16,7 +39,7 @@ ZoodAI is an independent client. It relies on your installed Codex runtime and t
 
 ## Quick start
 
-1. Download the executable you need. Compare its PowerShell hash with the matching entry in [SHA256SUMS.txt](build/SHA256SUMS.txt).
+1. Download the executable you need. Compare its PowerShell hash with the matching entry in [SHA256SUMS.txt](https://github.com/Amirhosseini-prg/ZoodAI/releases/latest/download/SHA256SUMS.txt).
 2. Open **ZoodAI.exe**, open **Account settings**, and sign in through the browser. Add other accounts if needed.
 3. Choose a project. Expand its folder to view conversations or use the pen button for a new chat. Use **Ctrl+K** for a fresh conversation and **Ctrl+/** for commands.
 4. Choose a profile from the header. Check the project and access mode before sending a prompt. Start in **Read only**.
@@ -43,7 +66,7 @@ Cloud integrations still require installation, permission and authentication for
 
 ## Terminal
 
-Run these commands from the repository root in PowerShell.
+Run these commands from the repository root in PowerShell. If you downloaded only the CLI, run it directly from your download folder.
 
 ```powershell
 .\build\ZoodAI-CLI.exe --help
