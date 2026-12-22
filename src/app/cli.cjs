@@ -40,7 +40,7 @@ const keys=Object.keys(commands).map(x=>x.split(' ')[0]);
 const faDigits=s=>String(s).replace(/[۰-۹]/g,n=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).replace(/[٠-٩]/g,n=>'٠١٢٣٤٥٦٧٨٩'.indexOf(n));
 const profile=t=>{if(!/^[123]$/.test(faDigits(t)))throw Error('Choose profile 1, 2 or 3.');return Number(faDigits(t))-1};
 function help(){
- print(mint('  ZoodAI CLI')+'   |   Chat with Codex from this terminal');
+ print(mint('  ZoodAI CLI '+require('./version.json'))+'   |   Chat with Codex from this terminal');
  print('  Type a message and press Enter. Tab completes commands.');
  for(const [key,text] of Object.entries(commands))print('  '+mint(key.padEnd(15))+text);
  print('  Use // to start a message with a literal slash.');
@@ -57,7 +57,7 @@ function allowance(w){
 }
 async function main(){
  if(['--help','-h','/help'].includes(args[0]))return help();
- if(args[0]==='--version')return print('ZoodAI CLI 2.1');
+ if(args[0]==='--version')return print('ZoodAI CLI '+require('./version.json'));
  const once=['--usage','/usage','--status'].includes(args[0]);
  if(args.length&&!(once&&args.length===1)&&!(args[0]==='--account'&&args.length===2))throw Error('Use ZoodAI-CLI.exe --help');
  let active=args[0]==='--account'?profile(args[1]):0;
@@ -88,7 +88,7 @@ async function main(){
  const status=r=>r.state.error?'offline':r.state.pending?'waiting for browser':r.state.account?one(r.state.account.email||r.state.account.planType):'signed out';
  const mcp=r=>r.state.mcp==null?'checking':r.state.mcp?'connected':'offline';
  function dashboard(){
-  print();print(mint('  Z O O D A I')+'   '+dim(' /  Codex CLI     •     3 profiles     •     local MCP'));
+  print();print(mint('  Z O O D A I  '+require('./version.json'))+'   '+dim(' /  Codex CLI     •     3 profiles     •     local MCP'));
   print(dim('  '+'─'.repeat(Math.max(20,Math.min(70,(process.stdout.columns||78)-5)))));
   rooms.forEach((r,i)=>{
    const a=r.state.account;

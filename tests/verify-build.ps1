@@ -1,7 +1,8 @@
 $ErrorActionPreference='Stop'
-Add-Type -AssemblyName System.IO.Compression
+Add-Type -AssemblyName System.IO.Compression,System.IO.Compression.FileSystem
 $root=Split-Path $PSScriptRoot -Parent
 $build=Join-Path $root 'build'
+$version=Get-Content -Raw "$root/src/app/version.json" | ConvertFrom-Json
 $expected=@{}
 foreach($dir in 'app','vendor'){
  $base=(Resolve-Path "$root/src/$dir").Path
@@ -11,6 +12,8 @@ foreach($dir in 'app','vendor'){
 }
 foreach($name in 'ZoodAI.exe','ZoodAI-CLI.exe'){
  $file=Join-Path $build $name
+ $info=(Get-Item $file).VersionInfo
+ if($info.ProductVersion -ne $version -or $info.FileVersion -ne "$version.0"){throw "Version mismatch for $name"}
  $hash=(Get-FileHash $file).Hash.ToLowerInvariant()
  if((Get-Content "$build/SHA256SUMS.txt") -notcontains "$hash  $name"){throw "Checksum mismatch for $name"}
  $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($file))
@@ -21,7 +24,14 @@ foreach($name in 'ZoodAI.exe','ZoodAI-CLI.exe'){
    $key=$entry.FullName.Replace('\','/')
    if($seen.ContainsKey($key)){throw "Duplicate $key"}
    $seen[$key]=$true
-   if($key -eq 'ZoodAI.Desktop.exe'){continue}
+   if($key -eq 'ZoodAI.Desktop.exe'){
+    $temp=[IO.Path]::GetTempFileName()
+    try{
+     [IO.Compression.ZipFileExtensions]::ExtractToFile($entry,$temp,$true)
+     if((Get-Item $temp).VersionInfo.ProductVersion -ne $version){throw 'Desktop host version mismatch'}
+    }finally{Remove-Item -LiteralPath $temp}
+    continue
+   }
    if(!$expected.ContainsKey($key)){throw "Unexpected file $key"}
    $stream=$entry.Open()
    $buffer=[IO.MemoryStream]::new()

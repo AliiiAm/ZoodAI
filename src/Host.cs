@@ -33,7 +33,7 @@ class ZoodWindow : Form {
   }
  }
  ZoodWindow(){
-  Text="ZoodAI"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+  Text="ZoodAI "+Application.ProductVersion; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   StartPosition=FormStartPosition.CenterScreen;
   MinimumSize=new Size(720,530);
   var work=Screen.PrimaryScreen.WorkingArea;
@@ -71,8 +71,8 @@ class ZoodWindow : Form {
    core.WebMessageReceived+=(s,e)=>{
     if(!e.Source.StartsWith(origin+"/"))return;
     string msg=e.TryGetWebMessageAsString();
-    if(msg.StartsWith("count=")){int n;if(Int32.TryParse(msg.Substring(6),out n))Text="ZoodAI  2.2   ·   Codex ("+n+")";return;}
-    if(msg=="ready"&&!Text.Contains("Codex (")){Text="ZoodAI  2.2";return;}
+    if(msg.StartsWith("count=")){int n;if(Int32.TryParse(msg.Substring(6),out n))Text="ZoodAI "+Application.ProductVersion+"   ·   Codex ("+n+")";return;}
+    if(msg=="ready"&&!Text.Contains("Codex (")){Text="ZoodAI "+Application.ProductVersion;return;}
     if(msg!="folder")return;
     BeginInvoke(new Action(()=>{using(var picker=new FolderBrowserDialog()){
      picker.Description="ZoodAI   /   Select project folder";picker.ShowNewFolderButton=true;

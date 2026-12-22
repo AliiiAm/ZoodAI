@@ -47,7 +47,7 @@ class Bridge {
        if(m.error)waiter.fail(Error(m.error.message));else waiter.ok(m.result);
      }else if(m.method)onmsg(m.method,m.params||{});
    });
-   this.ready=this.call('initialize',{clientInfo:{name:'zoodai_desktop',title:'ZoodAI',version:'2.2.0'},capabilities:{experimentalApi:true}}).then(()=>this.send({method:'initialized'}));
+   this.ready=this.call('initialize',{clientInfo:{name:'zoodai_desktop',title:'ZoodAI',version:require('./version.json')},capabilities:{experimentalApi:true}}).then(()=>this.send({method:'initialized'}));
  }
  send(m){if(!this.down)this.child.stdin.write(JSON.stringify(m)+'\n')}
  call(method,params,ms=30000){
