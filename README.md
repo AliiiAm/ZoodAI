@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="src/app/ui/logo.svg" width="76" alt="">
+  <img src="docs/banner.png" width="878" alt="ZoodAI">
   <h1>ZoodAI</h1>
   <p><strong>Work with Codex on Windows. Switch accounts, review project changes and coordinate a team from one workspace.</strong></p>
   <p>Windows 10 / 11 · x64 · Node.js 22.12+ · WebView2</p>
@@ -11,7 +11,7 @@
   <p><a href="https://github.com/AliiiAm/ZoodAI/commits/main/">Commit history</a> &nbsp; · &nbsp; <a href="https://github.com/AliiiAm/ZoodAI/raw/refs/heads/main/build/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp; <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#inside-the-workspace">Workspace</a> &nbsp; · &nbsp; <a href="#team-mode">Team mode</a> &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a></p>
 </div>
 
-[![ZoodAI chat in dark mode with grouped actions, a file summary and the optional Workspace panel](docs/screenshots/chat.png)](docs/screenshots/chat.png)
+[![ZoodAI chat in dark mode with grouped actions, a file summary and the optional Workspace panel](docs/screenshots/chat.png?v=870996d)](docs/screenshots/chat.png)
 
 <sub>All screenshots use the desktop UI with sample accounts, projects, messages and tool results. Select any image to enlarge it.</sub>
 
