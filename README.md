@@ -4,7 +4,7 @@
   <p><strong>Work with Codex on Windows. Switch accounts, review project changes and coordinate a team from one workspace.</strong></p>
   <p>Windows 10 / 11 · x64 · Node.js 22.12+ · WebView2</p>
   <p>
-    <a href="https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe"><img src="docs/desktop.svg?v=2" width="224" alt="Download Desktop for Windows"></a>
+    <a href="https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe"><img src="docs/desktop.svg?v=20" width="224" alt="Download Desktop for Windows"></a>
     &nbsp;
     <a href="https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI-CLI.exe"><img src="docs/cli.svg" width="224" alt="Download CLI for Windows"></a>
   </p>
