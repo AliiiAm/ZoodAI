@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="docs/banner.png" width="878" alt="ZoodAI">
+  <img src="docs/banner.png?v=2" width="878" alt="ZoodAI">
   <h1>ZoodAI</h1>
   <p><strong>Work with Codex on Windows. Switch accounts, review project changes and coordinate a team from one workspace.</strong></p>
   <p>Windows 10 / 11 · x64 · Node.js 22.12+ · WebView2</p>
   <p>
-    <a href="https://github.com/AliiiAm/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe"><img src="docs/desktop.svg" width="224" alt="Download Desktop for Windows"></a>
+    <a href="https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe"><img src="docs/desktop.svg" width="224" alt="Download Desktop for Windows"></a>
     &nbsp;
-    <a href="https://github.com/AliiiAm/ZoodAI/raw/refs/heads/main/build/ZoodAI-CLI.exe"><img src="docs/cli.svg" width="224" alt="Download CLI for Windows"></a>
+    <a href="https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI-CLI.exe"><img src="docs/cli.svg" width="224" alt="Download CLI for Windows"></a>
   </p>
-  <p><a href="https://github.com/AliiiAm/ZoodAI/commits/main/">Commit history</a> &nbsp; · &nbsp; <a href="https://github.com/AliiiAm/ZoodAI/raw/refs/heads/main/build/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp; <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#inside-the-workspace">Workspace</a> &nbsp; · &nbsp; <a href="#team-mode">Team mode</a> &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a></p>
+  <p><a href="https://github.com/Amirhosseini-prg/ZoodAI/commits/main/">Commit history</a> &nbsp; · &nbsp; <a href="https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/SHA256SUMS.txt">SHA-256 checksums</a> &nbsp; · &nbsp; <a href="#quick-start">Quick start</a> &nbsp; · &nbsp; <a href="#inside-the-workspace">Workspace</a> &nbsp; · &nbsp; <a href="#team-mode">Team mode</a> &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a></p>
 </div>
 
-[![ZoodAI chat in dark mode with grouped actions, a file summary and the optional Workspace panel](docs/screenshots/chat.png?v=870996d)](docs/screenshots/chat.png)
+[![ZoodAI chat in dark mode with grouped actions, a file summary and the optional Workspace panel](docs/screenshots/chat.png?v=2)](docs/screenshots/chat.png?v=2)
 
 <sub>All screenshots use the desktop UI with sample accounts, projects, messages and tool results. Select any image to enlarge it.</sub>
 
@@ -28,7 +28,7 @@
 
 ## Quick start
 
-1. Download [ZoodAI.exe](https://github.com/AliiiAm/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe). In the download folder, run `Get-FileHash .\ZoodAI.exe -Algorithm SHA256` in PowerShell and compare the result with the same release’s `SHA256SUMS.txt`.
+1. Download [ZoodAI.exe](https://github.com/Amirhosseini-prg/ZoodAI/raw/refs/heads/main/build/ZoodAI.exe). In the download folder, run `Get-FileHash .\ZoodAI.exe -Algorithm SHA256` in PowerShell and compare the result with the same release’s `SHA256SUMS.txt`.
 2. Launch **ZoodAI.exe**. Select the gear at the bottom of the sidebar, choose **Sign in** beside an account, and finish in the browser.
 3. Select **Open Workspace** and choose a project folder. Use **New Task** or <kbd>Ctrl</kbd> + <kbd>K</kbd> to start a chat.
 4. Check the account in the header and the model and access mode below the message box. Try a first request in **Read only**.
@@ -39,7 +39,7 @@
 
 | Switch accounts from the header | Manage profiles and appearance in Settings |
 | :---: | :---: |
-| [![Account menu with four profiles and Codex Local](docs/screenshots/accounts.png)](docs/screenshots/accounts.png) | [![Settings with System, Light and Dark options and the Add account button](docs/screenshots/settings.png)](docs/screenshots/settings.png) |
+| [![Account menu with four profiles and Codex Local](docs/screenshots/accounts.png?v=2)](docs/screenshots/accounts.png?v=2) | [![Settings with System, Light and Dark options and the Add account button](docs/screenshots/settings.png?v=2)](docs/screenshots/settings.png?v=2) |
 
 - **Add account** creates another profile. Select **Sign in** on its row. Each profile has its own sign-in, conversation history and usage limits. You can add more than three profiles.
 - **Manage** opens account details and sign-out controls. Select the small ring next to the model to check the active account’s usage, or run `/usage` for all profiles.
@@ -50,7 +50,7 @@
 
 | Project files | Command palette |
 | :---: | :---: |
-| [![Light theme file browser with search, file filters and attachment buttons](docs/screenshots/files.png)](docs/screenshots/files.png) | [![Command palette filtered to project-related commands](docs/screenshots/commands.png)](docs/screenshots/commands.png) |
+| [![Light theme file browser with search, file filters and attachment buttons](docs/screenshots/files.png?v=2)](docs/screenshots/files.png?v=2) | [![Command palette filtered to project-related commands](docs/screenshots/commands.png?v=2)](docs/screenshots/commands.png?v=2) |
 
 | To do this | Use |
 | --- | --- |
@@ -93,7 +93,7 @@ Give one prompt to a leader and follow each member’s work in its own chat. The
 
 | Set up a team | Follow the work |
 | :---: | :---: |
-| [![New team dialog with one leader, two members and a single prompt](docs/screenshots/team.png)](docs/screenshots/team.png) | [![Team activity showing the leader and each member’s assignment, model and status](docs/screenshots/activity.png)](docs/screenshots/activity.png) |
+| [![New team dialog with one leader, two members and a single prompt](docs/screenshots/team.png?v=2)](docs/screenshots/team.png?v=2) | [![Team activity showing the leader and each member’s assignment, model and status](docs/screenshots/activity.png?v=2)](docs/screenshots/activity.png?v=2) |
 
 1. Open a project and sign in to at least two distinct ZoodAI accounts. Each needs an available model and remaining usage. **Codex Local** is separate from the team profiles.
 2. Select **Team** in the sidebar or type `/team`. Choose **Leader** and **Leader model**. Set **Count** to the number of members *in addition to* the leader, then check the accounts you want.
@@ -127,7 +127,7 @@ The standalone CLI has its own history, separate from desktop chats. From the re
 Use Windows PowerShell with Node on PATH and the .NET Framework x64 compiler at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe`. The UI assets and WebView2 libraries are included. A normal build needs no npm install.
 
 ```powershell
-git clone https://github.com/AliiiAm/ZoodAI.git
+git clone https://github.com/Amirhosseini-prg/ZoodAI.git
 Set-Location ZoodAI
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\verify-build.ps1
